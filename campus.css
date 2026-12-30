@@ -1,0 +1,105 @@
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#122f30;--green:#095850;--paper:#f8f8f3;--line:#d9dfd9;--soft:#647470;--side:clamp(26px,6.1vw,140px);--serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",serif;font-family:"PingFang SC","Microsoft Yahei UI","Microsoft Yahei",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-synthesis:weight}
+html{scroll-behavior:smooth}
+body,h1,h2,p,figure{margin:0}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:transparent;padding:0}
+a,button,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid #e6a34b;outline-offset:4px}
+[hidden],.symbols{display:none!important}
+svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+img{display:block}
+.wrap{width:min(calc(100% - var(--side) * 2),1640px);margin-inline:auto}
+.mast,.brand,.mast nav,.share-button,.slideBar,.slideNav,.counter,#spot,.pickHead,.pickHead a,.pickList span,.foot,.entry,.entry a,.eyebrow{display:flex;align-items:center}
+.mast,.pickHead,.slideBar,.pickList span,.foot{justify-content:space-between}
+.cover{min-height:clamp(560px,73svh,1050px);position:relative;isolation:isolate;display:flex;flex-direction:column;color:#fffef8;background:#203f42}
+.backdrop,.backdrop:after,.backdrop img{position:absolute;inset:0;width:100%;height:100%}
+.backdrop{z-index:-1;overflow:hidden;touch-action:pan-y}
+.backdrop img{object-fit:cover;object-position:50% 54%}
+.backdrop:after{content:"";background:linear-gradient(90deg,rgba(6,32,37,.74),rgba(6,31,35,.48) 27%,rgba(6,27,29,.02) 70%),linear-gradient(0deg,rgba(4,28,28,.66),transparent 33%,transparent 72%,rgba(4,24,30,.43))}
+.mast{padding:clamp(21px,3vh,36px) 0;gap:12px}
+.brand{gap:13px;font:600 19px/1.4 var(--serif);letter-spacing:2px;white-space:nowrap}
+.brand img{width:47px;height:47px;object-fit:contain}
+.cover .brand img{background:#fcfaf4;border-radius:50%;padding:4px;box-shadow:0 2px 14px #0a283014}
+.brand small{display:block;font:500 10px/1.45 Arial,sans-serif;letter-spacing:2px;margin-top:3px}
+.mast nav{gap:30px;font-size:14px;letter-spacing:1px}
+.mast nav a:hover,.foot a:hover,#spot:hover{text-decoration:underline;text-underline-offset:6px}
+.share-button{gap:9px;border:1px solid #fff9;border-radius:32px;padding:10px 19px;transition:background-color .2s}
+.share-button svg{width:16px;height:16px}
+.share-button:hover,.slideNav button:hover{background:#fff3}
+.invitation{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:55px 65px}
+.eyebrow{font-size:clamp(12px,1vw,17px);letter-spacing:3px;gap:11px;font-weight:500}
+.eyebrow i{display:inline-block;width:36px;height:2px;background:#e5be79;margin-right:3px}
+h1,h2{font-family:var(--serif)}
+.invitation h1{font-size:clamp(75px,7.8vw,145px);letter-spacing:.085em;line-height:1.13;font-weight:600;margin:24px 0 17px;text-shadow:0 3px 26px #00171924}
+.invitation p{letter-spacing:1.6px;font-size:clamp(15px,1.2vw,20px);line-height:1.8;text-shadow:0 1px 9px #0a171877}
+.entry{gap:16px;margin-top:clamp(30px,4vh,51px)}
+.entry a{height:56px;border-radius:40px;padding:0 25px;gap:12px;background:#fafaf4;color:var(--ink);font-size:16px;font-weight:650;letter-spacing:1px;transition:background .21s,transform .21s}
+.entry svg{width:21px;height:21px}
+.entry .to{margin-left:8px;width:19px}
+.entry a:hover{transform:translateY(-2px);background:#fff}
+.entry a.album{color:inherit;background:#102e343b;border:1px solid #fff9;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);font-weight:500}
+.entry a.album:hover{background:#173e42aa}
+.slideBar{padding-bottom:clamp(26px,4.2vh,48px);gap:12px;font-size:14px;letter-spacing:1.3px}
+#spot{gap:9px;text-shadow:0 1px 3px #0d191d99;min-height:40px}
+#spot svg{width:17px}
+.slideNav{gap:11px}
+.slideNav button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #fff9}
+.slideNav button svg{width:21px;height:21px}
+.prev{transform:rotate(180deg)}
+.counter{gap:12px;font:13px/1.2 Georgia,serif;letter-spacing:1px;margin-right:13px}
+.counter b{font-size:20px;font-weight:400}
+.counter i{display:block;width:63px;height:1px;background:#fffc}
+.picks,.about{padding:clamp(36px,5vh,66px) 0 clamp(36px,5vw,78px)}
+.pickHead{margin-bottom:23px}
+.pickHead h2,.about h2{font-size:clamp(25px,2.1vw,38px);letter-spacing:.07em}
+.pickHead a{color:var(--green);gap:9px;font-size:14px;letter-spacing:.5px;padding-block:8px}
+.pickHead a svg,.pickList svg{transition:transform .2s}
+.pickHead a:hover svg{transform:translateX(4px)}
+.pickList{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:clamp(16px,1.45vw,28px);row-gap:26px}
+.pickList a{display:block;min-width:0}
+.pickList img{width:100%;height:auto;aspect-ratio:1.52;object-fit:cover;border-radius:9px;transition:filter .25s,transform .25s}
+.pickList span{padding-top:13px;font-size:clamp(14px,1vw,17px);letter-spacing:1px;font-weight:550}
+.pickList svg{color:var(--green);transform:rotate(-45deg);width:18px}
+.pickList a:hover svg{transform:translate(2px,-2px) rotate(-45deg)}
+.pickList a:hover img{filter:brightness(1.05);transform:translateY(-3px)}
+.about{display:grid;grid-template-columns:1fr 3fr;gap:30px;border-top:1px solid var(--line);scroll-margin:20px}
+.about p{line-height:2;font-size:15px;color:#455e5c;max-width:900px}
+.about p+p{margin-top:10px}
+.about a{text-decoration:underline;text-underline-offset:4px}
+.foot{border-top:1px solid var(--line);color:#637974;font-size:13px;line-height:1.5;padding-block:25px max(29px,env(safe-area-inset-bottom))}
+@media(max-width:1050px){.pickList{grid-template-columns:repeat(3,minmax(0,1fr))}.cover{min-height:clamp(545px,69svh,880px)}}
+@media(max-width:680px){
+:root{--side:clamp(18px,5.4vw,32px)}
+.mast{padding:max(18px,env(safe-area-inset-top)) 0 18px;gap:6px}
+.brand{font-size:16px;letter-spacing:1.2px;gap:9px}
+.brand small{font-size:8.5px;letter-spacing:1.35px;margin-top:1px}
+.brand img{width:37px;height:37px}
+.mast nav{font-size:13px;gap:14px;letter-spacing:0}
+.share-button{padding:10px}.share-button span{display:none}
+.share-button svg{width:16px;height:16px}
+.cover{min-height:clamp(530px,73svh,795px)}
+.backdrop img{object-position:48% center}
+.backdrop:after{background:linear-gradient(180deg,#041f2b99,transparent 29%,#051f2429 38%,#03232aa6 66%,#021f25ee 100%)}
+.invitation{justify-content:flex-end;padding:110px 0 42px}
+.eyebrow{font-size:11px;letter-spacing:2.2px;gap:7px}
+.eyebrow i{width:28px}
+.invitation h1{font-size:clamp(48px,14vw,84px);margin:17px 0 12px;letter-spacing:.08em}
+.invitation p{font-size:clamp(12px,3.55vw,16px);line-height:1.72;letter-spacing:.5px}
+.entry{margin-top:25px;gap:11px;width:100%}
+.entry a{gap:8px;letter-spacing:.25px;height:50px;font-size:clamp(13px,3.6vw,16px);justify-content:center;flex:1.23;padding-inline:10px}
+.entry a.album{flex:1}.entry svg{height:18px;width:18px}.entry .to{display:none}
+.slideBar{padding-bottom:22px;font-size:12px;letter-spacing:.3px}
+#spot{gap:5px}.slideNav{gap:8px}
+.slideNav button{width:38px;height:38px}
+.counter{gap:7px;font-size:11px;margin-right:3px}.counter i{width:22px}.counter b{font-size:16px}
+.picks{padding-block:29px 39px}.pickHead{margin-bottom:17px}
+.pickHead h2,.about h2{font-size:23px}.pickHead a{font-size:13px;gap:6px}
+.pickList{grid-template-columns:repeat(2,minmax(0,1fr));gap:21px 13px}
+.pickList span{font-size:14px;padding-top:9px}.pickList img{border-radius:7px}
+.about{grid-template-columns:1fr;gap:15px;padding-block:32px}.about p{font-size:14px}
+.foot{font-size:11px;padding-top:20px}
+}
+@media(max-width:365px){.counter{display:none}.brand{font-size:14px}.brand small{font-size:8px}.mast nav{gap:10px}.entry a{padding:0 5px}.foot{font-size:10px}}
+@media(max-height:540px) and (orientation:landscape){.cover{min-height:100svh}.mast{padding:14px 0}.brand img{width:36px;height:36px}.invitation{padding:16px 0}.invitation h1{font-size:48px;margin:12px 0 8px}.invitation p{font-size:13px}.entry{margin-top:16px}.entry a{height:42px;font-size:14px}.slideBar{padding-bottom:12px}.slideNav button{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}

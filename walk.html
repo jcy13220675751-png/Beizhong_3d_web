@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>北镇中学 · 三维校园</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a5753">
+<meta name="description" content="在山东省北镇中学的三维复原场景里自由行走，选择机位或点地图探索校园。">
+<link rel="stylesheet" href="walk/view.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="sprite">
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.35"/><path d="M9 9a3.08 3.08 0 1 1 4.4 2.77q-1.4.6-1.4 2.33m0 2.5v.1"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.35"/><path d="M12 11v5m0-8v-.1"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m2 5 6-2 8 2 6-2v16l-6 2-8-2-6 2Zm6-2v16m8 2V5"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M2 8a2 2 0 0 1 2-2h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 6h10m4 0h4M3 12h4m4 0h10M3 18h10m4 0h4"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8m-3 0v10h-5v-6h-4v6H5V11"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 5v6h6M3.3 10a8.8 8.8 0 1 1 .9 6"/></symbol>
+<symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.8"/><ellipse cx="12" cy="12" rx="11.35" ry="3.65" transform="rotate(-27,12,12)"/></symbol>
+<symbol id="i-walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m6 13 1-4 5-2-2 8-5 6m5-7 5 2 1 5M12 8l3 4 4 1"/></symbol>
+<symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.25" cy="10.25" r="6.9"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-fold" viewBox="0 0 24 24"><path d="m5 14 7-7 7 7"/></symbol>
+</svg>
+<main id="stage" aria-label="三维校园视窗"></main>
+<div id="ui" class="ui">
+  <header>
+    <div id="identity" class="glass">
+      <a href="./" title="返回首页" aria-label="返回首页" class="logo"><img width="38" height="38" src="mark.svg" alt=""></a>
+      <a href="./" class="wordmark" title="返回首页"><strong>山东省北镇中学</strong><small>黄河八路高中部 　/ 　三维校园</small></a>
+      <span class="divider"></span><button class="accent" data-act="catalog" title="机位目录" aria-label="机位目录"><i data-i="grid"></i><span>选机位</span></button>
+    </div>
+    <div class="glass" id="tools">
+      <a class="seePhoto" data-gallery href="gallery.html" title="在图册中查看此处" aria-label="打开高清图册"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 18 5-5 3 3 5-6 5 6"/></svg></a>
+      <button data-act="share" title="分享当前机位" aria-label="分享当前机位"><svg viewBox="0 0 24 24"><path d="m8 11 8-5M8 13l8 5"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/></svg></button>
+      <button data-act="settings" title="显示选项" aria-label="显示选项"><i data-i="settings"></i></button>
+      <button data-act="snapshot" title="保存当前视图" aria-label="保存当前视图"><i data-i="camera"></i></button>
+      <button data-act="help" title="如何操作" aria-label="如何操作"><i data-i="help"></i></button>
+      <button data-act="fullscreen" title="切换全屏" aria-label="切换全屏"><i data-i="full"></i></button>
+    </div>
+  </header>
+  <nav id="quick"><button data-key="lane">楼间通道</button><button data-key="aPortal">A 楼内廊</button><button data-key="airDoorDetail">西楼玻璃门</button><button data-key="stepProfile">图书楼台阶</button><button data-key="slope">后园小丘</button><button data-key="refectory">东餐厅</button></nav>
+  <nav id="near" hidden></nav>
+  <div id="caption">
+    <div class="eyebrow"><span id="number"></span><em></em><span id="location"></span><span id="inout"></span></div>
+    <h1><span id="name"></span><button class="infob" title="查看复原依据" aria-label="查看复原依据" data-act="info"><i data-i="info"></i></button></h1>
+    <div class="capbox" id="evidence" hidden><strong id="source"></strong><span id="note"></span></div>
+  </div>
+  <div id="hud">
+    <div id="controller" class="glass">
+      <button data-act="back" title="上一机位" aria-label="上一机位"><i data-i="back"></i></button>
+      <button data-act="next" title="下一机位" aria-label="下一机位"><i data-i="next"></i></button><span class="divider"></span>
+      <button data-act="mode" id="mode" title="切换环绕与漫游"></button>
+      <button data-act="reset" title="复位 · R" aria-label="返回当前机位"><i data-i="reset"></i></button>
+      <button data-act="home" title="全校鸟瞰 · H" aria-label="全校鸟瞰"><i data-i="home"></i></button><span class="divider"></span>
+      <button data-act="map" title="区域地图 · M" aria-label="区域地图"><i data-i="map"></i></button>
+      <button data-act="clean" title="隐藏界面 · 空格" aria-label="隐藏界面"><i data-i="eye"></i></button>
+    </div>
+  </div>
+  <div id="locator" class="glass">
+    <div class="maphead"><button data-act="largemap" title="展开或收起地图"><i data-i="map"></i>校园分区</button><button data-act="map" title="收起地图" aria-label="收起地图"><i data-i="close"></i></button></div>
+    <canvas width="900" height="856" id="minimap" aria-label="点按地图前往对应区域"></canvas>
+    <div class="mapfoot">点选建筑或地名</div>
+  </div>
+  <div id="pad"><button data-hold="KeyW" aria-label="前移">↑</button><button data-hold="KeyA" aria-label="左移">←</button><button data-hold="KeyS" aria-label="后退">↓</button><button data-hold="KeyD" aria-label="右移">→</button></div>
+  <aside class="glass panel" id="catalog" hidden>
+    <div class="head"><strong>机位目录 <small id="total"></small></strong><button data-close title="关闭" aria-label="关闭"><i data-i="close"></i></button></div>
+    <label class="search"><i data-i="find"></i><input id="search" autocomplete="off" placeholder="搜索地点或机位编号" type="search"></label>
+    <div class="tabs"><button data-tab="all" class="selected">全部</button><button data-tab="lane">通道</button><button data-tab="featured">精选</button><button data-tab="out">室外</button><button data-tab="in">室内</button></div>
+    <div id="viewlist"></div>
+  </aside>
+  <aside class="glass panel" id="settings" hidden>
+    <div class="head"><strong>场景显示</strong><button data-close title="关闭" aria-label="关闭"><i data-i="close"></i></button></div>
+    <label>画质<select id="quality"><option value="high">精细</option><option value="med">均衡</option><option value="low">流畅</option></select></label>
+    <label>太阳方向<select id="sun"><option value="auto">随预设</option><option value="east">东南</option><option value="west">西南</option></select></label>
+    <label>明暗<input type="range" id="light" min="0.55" max="1.65" value="1" step=".05"></label>
+    <label>视野<input type="range" id="lens" min="10" max="109" value="55" step="1"></label>
+    <label>实时阴影<input type="checkbox" id="shadow"></label>
+    <label>校园树木<input type="checkbox" id="trees" checked></label>
+    <label>外围街区<input type="checkbox" id="city" checked></label>
+    <label>广场冬枝<input type="checkbox" id="winter"></label>
+    <label>喷泉示意<input type="checkbox" id="water"></label>
+    <p id="status"></p>
+  </aside>
+  <aside class="glass panel" id="help" hidden>
+    <div class="head"><strong>在校园里走走</strong><button data-close title="关闭" aria-label="关闭"><i data-i="close"></i></button></div>
+    <p><b>切换机位</b>　打开左上角目录或点小地图。部分缩略图沿用早期画面，打开后显示当前模型。也可按 [ 和 ] 前后切换，按 R 回到当前机位，H 回到鸟瞰。</p>
+    <p><b>环绕</b>　拖动旋转，滚轮拉近拉远。右键拖动平移。双击画面选择环绕中心。</p>
+    <p><b>漫游</b>　拖动转头，W A S D 或方向键移动，Q 降低，E 升高。Shift 加速，Z 慢行。可自由穿过建筑。</p>
+    <p><b>触摸</b>　单指拖动，双指缩放或平移。漫游时可用屏幕方向键。</p>
+    <p><b>查看细节</b>　空格隐藏界面，再按恢复。按 M 开关地图，点相机图标保存无界面的画面。</p>
+    <p>点击标题旁的 ⓘ 了解每个场景的依据。室内陈设、房间位置与标高有估计。卡顿时可在显示选项降低画质，或直接查看<a href="gallery.html" data-gallery>高清图册</a>。</p>
+    <p><b>分享机位</b>　右上角分享按钮会发送当前机位的预设视角，手动移动和画质设置仅在你的设备上生效。</p>
+    <p><a href="./">回到首页</a>　　 <a href="index.html#about">复原说明</a></p>
+  </aside>
+</div>
+<button id="restore" class="glass" hidden data-act="clean" aria-label="恢复界面"><i data-i="eye"></i></button>
+<div id="toast" role="status" hidden></div>
+<div id="roomStatus" role="status" hidden><span id="roomText"></span> <button id="roomRetry" hidden>重试</button></div>
+<section id="loader" aria-label="打开三维校园">
+<div class="loading"><a class="loadmark" href="./" aria-label="返回首页"><img width="42" height="42" src="mark.svg" alt=""></a>
+<small>山东省北镇中学　 /　 三维漫游</small><h2 id="loadtitle">黄河八路高中部</h2>
+<div class="meter"><div id="progress"></div></div>
+<p id="message" role="status">准备三维场景…</p>
+<div class="loadActions"><a data-gallery href="gallery.html" id="fallback">打开高清图册 ↗</a><button id="retry" hidden>重新加载</button><a href="./">返回首页</a></div>
+<noscript>开启 JavaScript 后即可进入漫游。</noscript></div></section>
+<script src="share.js"></script>
+<script src="places.js"></script>
+<script src="walk/app.js"></script>
+</body></html>

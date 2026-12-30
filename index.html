@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>回到北中 · 山东省北镇中学三维校园</title>
+<meta name="description" content="从黄河八路的南门走进北中。在三维校园里自由漫游，也可以翻看校园图册，重访教室、操场和河边。">
+<meta property="og:title" content="回到北中 · 山东省北镇中学三维校园">
+<meta property="og:description" content="从校门到教室，从操场到河边。打开网页，一起再逛一遍北中。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jcy13220675751-png.github.io/Beizhong_3d_web/covers/cityAir-1080.webp">
+<meta name="theme-color" content="#15393b">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="campus.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="share" viewBox="0 0 24 24"><path d="M8 10.5 16 6m-8 7.5 8 4.5"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="photo" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><circle cx="8" cy="9" r="1.6"/><path d="m3 18 4.5-4.5 3 3L16 10l5.5 6.5"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m12 1.8 9 5v10.4l-9 5-9-5V6.8zM3 6.8l9 5 9-5M12 12v10"/></symbol>
+<symbol id="pointer" viewBox="0 0 24 24"><path d="M20 10c0 5.4-8 12-8 12S4 15.4 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+</svg>
+<main>
+<section class="cover" aria-label="校园封面">
+  <div class="backdrop"><img id="heroImage" alt="从黄河八路南门上空望向北中校园" src="covers/cityAir-1920.webp" srcset="covers/cityAir-1080.webp 1080w, covers/cityAir-1920.webp 1920w" sizes="100vw" fetchpriority="high"></div>
+  <header class="wrap mast">
+    <a class="brand" href="./"><img width="42" height="42" src="mark.svg" alt=""><span>山东省北镇中学<small>BEIZHEN · 3D CAMPUS</small></span></a>
+    <nav aria-label="站点信息"><a href="#about">复原说明</a><button type="button" class="share-button" aria-label="分享校园链接"><svg><use href="#share"/></svg><span>分享</span></button></nav>
+  </header>
+  <div class="wrap invitation">
+    <div class="eyebrow"><i></i>山东滨州<span>·</span>黄河八路高中部</div>
+    <h1>回到北中</h1>
+    <p>从南门出发，沿着熟悉的路，再走一遍校园。</p>
+    <div class="entry">
+      <a id="go" href="walk.html#cityAir"><svg><use href="#cube"/></svg>进入三维漫游<svg class="to"><use href="#arrow"/></svg></a>
+      <a class="album" href="gallery.html"><svg><use href="#photo"/></svg>高清图册</a>
+    </div>
+  </div>
+  <div class="wrap slideBar">
+    <a id="spot" href="gallery.html#cityAir" title="在图册中打开这幅渲染图"><svg><use href="#pointer"/></svg><span aria-live="polite" id="place">南门上空 · 校园中轴</span></a>
+    <div class="slideNav">
+      <span class="counter"><b id="index">01</b><i></i>05</span>
+      <button type="button" aria-label="上一幅封面" data-step="-1"><svg class="prev"><use href="#arrow"/></svg></button>
+      <button type="button" aria-label="下一幅封面" data-step="1"><svg><use href="#arrow"/></svg></button>
+    </div>
+  </div>
+</section>
+<section class="wrap picks" aria-labelledby="start">
+  <div class="pickHead"><h2 id="start">从这里出发</h2><a href="gallery.html">全部 638 幅<svg><use href="#arrow"/></svg></a></div>
+  <div class="pickList">
+    <a href="walk.html#door"><img width="666" height="375" alt="" src="img/thumb/door.webp"><span>南门校名石<svg><use href="#arrow"/></svg></span></a>
+    <a href="walk.html#axis"><img width="666" height="375" alt="" src="img/thumb/axis.webp"><span>中轴广场<svg><use href="#arrow"/></svg></span></a>
+    <a href="walk.html#class"><img width="666" height="375" alt="" src="img/thumb/class.webp"><span>教室后排<svg><use href="#arrow"/></svg></span></a>
+    <a href="walk.html#reading"><img width="666" height="375" alt="" src="img/thumb/reading.webp"><span>图书楼书吧<svg><use href="#arrow"/></svg></span></a>
+    <a href="walk.html#pitch"><img width="666" height="375" alt="" src="img/thumb/pitch.webp"><span>西操场<svg><use href="#arrow"/></svg></span></a>
+    <a href="walk.html#river"><img width="666" height="375" alt="" src="img/thumb/river.webp"><span>河畔柳岸<svg><use href="#arrow"/></svg></span></a>
+  </div>
+</section>
+<section id="about" class="wrap about">
+  <h2>复原说明</h2>
+  <div><p>这是一份个人制作的三维校园复原作品，记录山东省北镇中学黄河八路高中部。校园建筑和景观参考不同时期的影像与在校见闻，部分尺寸、室内陈设、房间位置和不可见区域由制作者推定。这里的画面均由模型渲染，不能作为实测图或现实通行指引。</p>
+  <p>漫游可切换 638 个常规机位和 8 个楼间通道机位。点地点旁的ⓘ可查看复原依据。初次进入约需加载 9–11 MiB 场景数据。若浏览器不支持 WebGL 2，可以直接看<a href="gallery.html">高清图册</a>。图册内的早期版本和试渲画面均有标注。</p></div>
+</section>
+</main>
+<footer class="wrap foot"><span>北中三维校园　·　非校方官方网站</span><a href="NOTICE.txt">开源许可</a></footer>
+<script src="share.js"></script>
+<script src="home.js"></script>
+</body></html>
