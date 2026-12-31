@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0a5753">
 <meta name="description" content="在山东省北镇中学的三维复原场景里自由行走，选择机位或点地图探索校园。">
 <link rel="stylesheet" href="walk/view.css?v=field1">
+<style>#evidence .changeHere:not([hidden]){display:inline-flex;align-items:center;color:#abe6d7;margin-left:16px;min-height:32px;font-weight:550;white-space:nowrap}</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="sprite">
@@ -52,7 +53,7 @@
   <div id="caption">
     <div class="eyebrow"><span id="number"></span><em></em><span id="location"></span><span id="inout"></span><a data-check class="checkSpot" href="check.html" title="查看此机位关联的不确定区域">此处待核 ↗</a></div>
     <h1><span id="name"></span><button class="infob" title="查看复原依据" aria-label="查看复原依据" data-act="info"><i data-i="info"></i></button></h1>
-    <div class="capbox" id="evidence" hidden><strong id="source"></strong><span id="note"></span><a data-check href="check.html">查看本机位的不确定区域 ↗</a></div>
+    <div class="capbox" id="evidence" hidden><strong id="source"></strong><span id="note"></span><a data-check href="check.html">此处待核 ↗</a></div>
   </div>
   <div id="hud">
     <div id="controller" class="glass">
@@ -114,7 +115,7 @@
 <div class="loadActions"><a data-gallery href="gallery.html" id="fallback">打开高清图册 ↗</a><button id="retry" hidden>重新加载</button><a data-check href="check.html">不确定区域</a><a href="./">返回首页</a></div>
 <noscript>开启 JavaScript 后即可进入漫游。</noscript></div></section>
 <script src="share.js"></script>
-<script src="places.js"></script>
+<script src="places.js?v=210"></script>
 <script>
 (() => {
   const data = window.campusPlaces
@@ -128,5 +129,6 @@
   addEventListener('hashchange', syncChecks)
 })()
 </script>
-<script src="walk/app.js"></script>
+<script src="walk/app.js?v=210"></script>
+<script src="comparison.js?v=210"></script>
 </body></html>

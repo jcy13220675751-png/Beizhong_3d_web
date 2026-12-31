@@ -107,3 +107,14 @@ h1,h2{font-family:var(--serif)}
 .checkNav{white-space:nowrap}
 @media(max-width:530px){.mast nav .aboutNav{display:none}}
 @media(max-width:365px){.mast nav .checkNav{font-size:12px}.cover .mast nav{gap:7px}.cover .mast .share-button{padding:8px}}
+.picks.recent{padding-top:0}
+
+.changesNav,.changeHere{white-space:nowrap}
+#lightbox .changeHere,#evidence .changeHere{display:inline-flex;align-items:center;color:#abe6d7;min-height:30px;font-weight:550}
+#evidence .changeHere{margin-left:14px}
+.changeHere:hover{text-decoration:underline;text-underline-offset:4px}
+.albumHeading .mobileChanges{display:none}
+@media(max-width:800px){.mast nav{gap:16px;letter-spacing:0}.cover .mast nav .aboutNav{display:none}}
+@media(max-width:600px){.albumHeading .mobileChanges{display:inline-block;white-space:nowrap;color:var(--green);font-size:14px;margin:5px 0 0 14px}body>.mast nav .changesNav{display:none}.cover .mast nav{gap:11px}}
+@media(max-width:408px){.cover .mast nav{gap:9px;font-size:12px}.cover .mast nav .share-button{padding:7px}.cover .mast .brand{font-size:14px;gap:7px}.cover .mast .brand small{font-size:8px;letter-spacing:1px}}
+@media(max-width:362px){.cover .mast nav{gap:7px}.cover .mast .brand{font-size:13.5px;gap:5px}.cover .mast .brand img{width:29px;height:29px}.cover .mast .brand small{font-size:7px;letter-spacing:1px}.cover .mast nav .share-button{padding:4px}}

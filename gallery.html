@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>高清图册 · 山东省北镇中学三维校园</title>
-<meta name="description" content="翻看北镇中学的 638 幅校园渲染图。按地点查找，放大看细节，也可以从任意一张图进入三维漫游。">
+<meta name="description" content="翻看北镇中学的 659 幅校园渲染图。按地点查找，放大看细节，也可以从任意一张图进入三维漫游。">
 <meta name="theme-color" content="#f8f8f3">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="campus.css">
+<link rel="stylesheet" href="campus.css?v=210">
 <link rel="stylesheet" href="gallery.css?v=field1">
 </head>
 <body>
@@ -24,14 +24,14 @@
 </svg>
 <header class="wrap mast">
 <a class="brand" href="./" aria-label="返回首页"><img width="42" height="42" src="mark.svg" alt=""><span>山东省北镇中学<small>BEIZHEN · 3D CAMPUS</small></span></a>
-<nav><a href="./" class="backHome">首页</a><a href="check.html" class="checkNav">不确定区域</a><a class="walkLink" href="walk.html#cityAir"><svg><use href="#cube"/></svg>三维漫游</a></nav>
+<nav><a href="./" class="backHome">首页</a><a href="updates.html" class="changesNav">更新日志</a><a href="check.html" class="checkNav">不确定区域</a><a class="walkLink" href="walk.html#cityAir"><svg><use href="#cube"/></svg>三维漫游</a></nav>
 </header>
 <main class="wrap">
-<div class="albumHeading"><div><h1>高清图册</h1><p>点开看大图，或从画面中的位置走进三维校园。<a class="fieldMobile" href="check.html">不确定区域 ↗</a></p></div>
+<div class="albumHeading"><div><h1>高清图册</h1><p>点开看大图，或从画面中的位置走进三维校园。<a class="fieldMobile" href="check.html">不确定区域 ↗</a> <a class="mobileChanges" href="updates.html">更新日志 ↗</a></p></div>
 <label class="find"><svg><use href="#search"/></svg><input type="search" id="query" aria-label="搜索地点或编号" placeholder="搜索地点或编号" autocomplete="off"></label></div>
 <div class="filterRow">
   <div id="tabs" role="group" aria-label="筛选图像">
-    <button data-filter="all" aria-pressed="true">全部</button><button data-filter="picks" aria-pressed="false">精选</button><button data-filter="out" aria-pressed="false">室外</button><button data-filter="in" aria-pressed="false">室内</button><button data-filter="hd" aria-pressed="false">高清</button>
+    <button data-filter="all" aria-pressed="true">全部</button><button data-filter="edition21" aria-pressed="false" title="2.1 版新增的 21 个视角">新增</button><button data-filter="picks" aria-pressed="false">精选</button><button data-filter="out" aria-pressed="false">室外</button><button data-filter="in" aria-pressed="false">室内</button><button data-filter="hd" aria-pressed="false">高清</button>
   </div>
   <label class="area"><select id="area" aria-label="选择区域"><option value="">全部区域</option></select><svg><use href="#chev"/></svg></label>
 </div>
@@ -68,6 +68,7 @@
   </div>
 </div>
 <script src="share.js"></script>
-<script src="places.js"></script>
-<script src="gallery.js?v=field1"></script>
+<script src="places.js?v=210"></script>
+<script src="gallery.js?v=210"></script>
+<script src="comparison.js?v=210"></script>
 </body></html>

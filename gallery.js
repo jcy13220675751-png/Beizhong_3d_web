@@ -11,7 +11,9 @@
   const nameOf=k=>'img/hd/'+k+'.webp'
   const thumbnail=k=>'img/thumb/'+k+'.webp'
   const header=document.title
-  let active='',filter='all',matches=[],displayed=0,lastFocus,loadId=0
+  const edition21=keys.filter(k=>views[k].num>=639 && views[k].num<=659)
+  const isEdition=new URLSearchParams(location.search).get('edition')==='21'
+  let active='',filter=isEdition?'edition21':'all',matches=[],displayed=0,lastFocus,loadId=0
   let scale=1,x=0,y=0,lastTap=0,start=null,baseZoom=null
   const points=new Map()
   const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
@@ -58,7 +60,7 @@
       words[1]=words[0]+words[1]
       words.shift()
     }
-    matches=sortOrder.filter(k=>{
+    matches=(filter==='edition21'?edition21:sortOrder).filter(k=>{
       const c=views[k]
       if(menu.value&&groupOf[c.category]!==menu.value)return false
       if(filter==='picks'&&!featured.includes(k)||filter==='in'&&!c.zone||filter==='out'&&c.zone||filter==='hd'&&c.w<1920)return false
@@ -74,8 +76,16 @@
   more.onclick=renderMore
   input.oninput=refresh
   menu.onchange=refresh
-  $('#clear').onclick=()=>{input.value='';menu.value='';filter='all';refresh()}
-  for(const b of all('[data-filter]'))b.onclick=()=>{filter=b.dataset.filter;refresh()}
+  function setFilter(value){
+    filter=value
+    const here=new URL(location.href)
+    if(value==='edition21')here.searchParams.set('edition','21')
+    else if(here.searchParams.get('edition')==='21')here.searchParams.delete('edition')
+    history.replaceState(history.state,'',here.href)
+    refresh()
+  }
+  $('#clear').onclick=()=>{input.value='';menu.value='';setFilter('all')}
+  for(const b of all('[data-filter]'))b.onclick=()=>setFilter(b.dataset.filter)
   const home=$('#top')
   window.addEventListener('scroll',()=>{home.hidden=scrollY<innerHeight},{passive:true})
   home.onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:'instant'})}

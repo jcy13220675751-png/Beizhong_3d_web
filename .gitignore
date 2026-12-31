@@ -34,3 +34,12 @@
 !/check.html
 !/check-offline.html
 !/check-sw.js
+!/updates.html
+!/updates.css
+!/updates.js
+!/comparison.js
+!/history/
+/history/*
+!/history/v[0-9]*/
+/history/v[0-9]*/*
+!/history/v[0-9]*/*-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].webp

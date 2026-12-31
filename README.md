@@ -10,6 +10,18 @@
 
 浏览器需要支持 WebGL 2。如果设备负担较重，打开显示选项选择流畅画质，或直接浏览图册。
 
+## 更新日志
+
+[逐版查看改动](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html)或[对比主楼大厅](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.1/lobby)。拖动分界线或并排看两个版本，可切换地点、查找历次更新和分享当前对照。补渲沿用对应版本的模型，跨视角参照会单独注明。遇到旧模型没有该取景位置时，可切换到同位置剖切。
+
+[主楼中庭](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.1/lobby/cut) · [空教室样间](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.1/aEmpty/cut) · [二楼走廊](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.1/aBlueWalk/cut) · [玻璃封廊](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.1/aGlassRail/cut) · [广场西侧窗边](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.1/planeWindow/cut)
+
+## 2.1 版新增视角
+
+从[主楼二楼回廊](https://jcy13220675751-png.github.io/Beizhong_3d_web/walk.html#lobbyOver)俯看一楼大厅，或查看 [A 楼上层空教室](https://jcy13220675751-png.github.io/Beizhong_3d_web/gallery.html#aEmpty)、[二楼走廊](https://jcy13220675751-png.github.io/Beizhong_3d_web/walk.html#aBlueWalk)、[内院车棚](https://jcy13220675751-png.github.io/Beizhong_3d_web/gallery.html#aSummer)和[紫林美术馆](https://jcy13220675751-png.github.io/Beizhong_3d_web/walk.html#zilinDoor)。可在[本版新增](https://jcy13220675751-png.github.io/Beizhong_3d_web/gallery.html?edition=21)连续浏览 21 幅新作。全校共 659 个图册视角，另有 8 个楼间通道机位。
+
+空教室的具体房间尚未确认，模型在三楼示范。打开[待核清单](https://jcy13220675751-png.github.io/Beizhong_3d_web/check.html#A10)可查看影像可见范围、口述定位和仍需核对的细节。
+
 ## 关于画面
 
 这里展示的是依据不同时期的影像和在校见闻制作的校园模型及其渲染图，部分位置、尺寸及室内布置由制作者推定。图册中的早期画面和低分辨率试渲均有标注。每个视角的说明可在漫游标题旁或图册大图内查看。
