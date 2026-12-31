@@ -21,3 +21,10 @@
 本站以静态文件运行，所有浏览资源均在同一站点加载。首页和图册无需下载三维场景。三维漫游按区域读取压缩后的几何数据，室内陈设按需加载。本地预览时请通过 HTTP 提供站点根目录。
 
 Three.js 和 fflate 的许可见 [NOTICE.txt](NOTICE.txt)。
+## 不确定区域与现场核查
+
+[按地点查看](https://jcy13220675751-png.github.io/Beizhong_3d_web/check.html) · [含口述的项目](https://jcy13220675751-png.github.io/Beizhong_3d_web/check.html?tag=oral) · [优先核查](https://jcy13220675751-png.github.io/Beizhong_3d_web/check.html?tag=priority)
+
+图册和漫游里的“此处待核”可按当前机位找到相关项目。位置待核的样间不标真实房间。未展示的楼层、遮挡和实测尺寸仍需核对。只在允许的公共区域观察，避开私人空间和个人信息。
+
+“离线与导出”可保存离线副本、下载独立 HTML、导出所选条目 CSV 或备份本机记录。浏览器离线功能仅在点选保存后启用，范围限于核查页。联网刷新后可手动更新或移除离线副本。保存的 HTML 不含个人标记，换浏览器或设备可用 JSON 备份转移记录。图册和漫游仍需联网。

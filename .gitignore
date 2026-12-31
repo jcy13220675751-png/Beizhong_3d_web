@@ -31,3 +31,6 @@
 !/walk/view.css
 !/walk/app.js
 !/walk/*.bin
+!/check.html
+!/check-offline.html
+!/check-sw.js

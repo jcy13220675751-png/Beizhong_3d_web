@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f8f8f3">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="campus.css">
-<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="gallery.css?v=field1">
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -24,10 +24,10 @@
 </svg>
 <header class="wrap mast">
 <a class="brand" href="./" aria-label="返回首页"><img width="42" height="42" src="mark.svg" alt=""><span>山东省北镇中学<small>BEIZHEN · 3D CAMPUS</small></span></a>
-<nav><a href="./" class="backHome">首页</a><a class="walkLink" href="walk.html#cityAir"><svg><use href="#cube"/></svg>三维漫游</a></nav>
+<nav><a href="./" class="backHome">首页</a><a href="check.html" class="checkNav">不确定区域</a><a class="walkLink" href="walk.html#cityAir"><svg><use href="#cube"/></svg>三维漫游</a></nav>
 </header>
 <main class="wrap">
-<div class="albumHeading"><div><h1>高清图册</h1><p>点开看大图，或从画面中的位置走进三维校园。</p></div>
+<div class="albumHeading"><div><h1>高清图册</h1><p>点开看大图，或从画面中的位置走进三维校园。<a class="fieldMobile" href="check.html">不确定区域 ↗</a></p></div>
 <label class="find"><svg><use href="#search"/></svg><input type="search" id="query" aria-label="搜索地点或编号" placeholder="搜索地点或编号" autocomplete="off"></label></div>
 <div class="filterRow">
   <div id="tabs" role="group" aria-label="筛选图像">
@@ -62,12 +62,12 @@
   </div>
   <div class="info">
     <div><h2 id="imageTitle" aria-live="polite"></h2>
-    <div class="detail"><span id="resolution"></span><button id="aboutImage" aria-expanded="false" aria-controls="evidence">复原依据<svg><use href="#chev"/></svg></button></div></div>
+    <div class="detail"><span id="resolution"></span><button id="aboutImage" aria-expanded="false" aria-controls="evidence">复原依据<svg><use href="#chev"/></svg></button><a href="check.html" id="checkHere">此处待核 ↗</a></div></div>
     <a id="walkHere" class="walkLink" href="walk.html"><svg><use href="#cube"/></svg><span>从这里漫游</span></a>
     <p id="evidence" hidden></p>
   </div>
 </div>
 <script src="share.js"></script>
 <script src="places.js"></script>
-<script src="gallery.js"></script>
+<script src="gallery.js?v=field1"></script>
 </body></html>

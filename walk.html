@@ -7,7 +7,7 @@
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0a5753">
 <meta name="description" content="在山东省北镇中学的三维复原场景里自由行走，选择机位或点地图探索校园。">
-<link rel="stylesheet" href="walk/view.css">
+<link rel="stylesheet" href="walk/view.css?v=field1">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="sprite">
@@ -50,9 +50,9 @@
   <nav id="quick"><button data-key="lane">楼间通道</button><button data-key="aPortal">A 楼内廊</button><button data-key="airDoorDetail">西楼玻璃门</button><button data-key="stepProfile">图书楼台阶</button><button data-key="slope">后园小丘</button><button data-key="refectory">东餐厅</button></nav>
   <nav id="near" hidden></nav>
   <div id="caption">
-    <div class="eyebrow"><span id="number"></span><em></em><span id="location"></span><span id="inout"></span></div>
+    <div class="eyebrow"><span id="number"></span><em></em><span id="location"></span><span id="inout"></span><a data-check class="checkSpot" href="check.html" title="查看此机位关联的不确定区域">此处待核 ↗</a></div>
     <h1><span id="name"></span><button class="infob" title="查看复原依据" aria-label="查看复原依据" data-act="info"><i data-i="info"></i></button></h1>
-    <div class="capbox" id="evidence" hidden><strong id="source"></strong><span id="note"></span></div>
+    <div class="capbox" id="evidence" hidden><strong id="source"></strong><span id="note"></span><a data-check href="check.html">查看本机位的不确定区域 ↗</a></div>
   </div>
   <div id="hud">
     <div id="controller" class="glass">
@@ -99,6 +99,7 @@
     <p><b>查看细节</b>　空格隐藏界面，再按恢复。按 M 开关地图，点相机图标保存无界面的画面。</p>
     <p>点击标题旁的 ⓘ 了解每个场景的依据。室内陈设、房间位置与标高有估计。卡顿时可在显示选项降低画质，或直接查看<a href="gallery.html" data-gallery>高清图册</a>。</p>
     <p><b>分享机位</b>　右上角分享按钮会发送当前机位的预设视角，手动移动和画质设置仅在你的设备上生效。</p>
+    <p><a data-check href="check.html">此处待核</a>　　 <a href="check.html">全校不确定区域</a></p>
     <p><a href="./">回到首页</a>　　 <a href="index.html#about">复原说明</a></p>
   </aside>
 </div>
@@ -110,9 +111,22 @@
 <small>山东省北镇中学　 /　 三维漫游</small><h2 id="loadtitle">黄河八路高中部</h2>
 <div class="meter"><div id="progress"></div></div>
 <p id="message" role="status">准备三维场景…</p>
-<div class="loadActions"><a data-gallery href="gallery.html" id="fallback">打开高清图册 ↗</a><button id="retry" hidden>重新加载</button><a href="./">返回首页</a></div>
+<div class="loadActions"><a data-gallery href="gallery.html" id="fallback">打开高清图册 ↗</a><button id="retry" hidden>重新加载</button><a data-check href="check.html">不确定区域</a><a href="./">返回首页</a></div>
 <noscript>开启 JavaScript 后即可进入漫游。</noscript></div></section>
 <script src="share.js"></script>
 <script src="places.js"></script>
+<script>
+(() => {
+  const data = window.campusPlaces
+  function syncChecks() {
+    const id = location.hash.slice(1)
+    const key = Object.hasOwn(data.views, id) || Object.hasOwn(data.lane, id) ? id : 'southHigh'
+    for (const a of document.querySelectorAll('[data-check]')) a.href = 'check.html?view=' + encodeURIComponent(key)
+  }
+  syncChecks()
+  new MutationObserver(syncChecks).observe(document.getElementById('name'), {childList:true, characterData:true, subtree:true})
+  addEventListener('hashchange', syncChecks)
+})()
+</script>
 <script src="walk/app.js"></script>
 </body></html>

@@ -197,3 +197,10 @@ header{gap:5px}#identity{padding:6px;gap:6px}
 @media(max-width:348px){#identity{gap:3px;padding:4px 5px}.wordmark strong{font-size:12px}#tools button,#tools .seePhoto{width:29px}.accent{padding:9px 7px}.eyebrow{gap:5px}}
 @media(max-height:490px){#pad{bottom:76px!important}#caption{max-width:calc(100vw - 175px);bottom:59px}#name{font-size:17px}#roomStatus{top:75px;bottom:auto}#evidence{max-height:32dvh}#locator,#locator.big{height:calc(100% - 95px);width:auto;top:68px;z-index:4}#minimap{height:calc(100% - 34px);width:auto}#toast{top:65px}}
 @media(pointer:coarse) and (min-width:781px){#pad{bottom:calc(var(--pad) + 80px)}#caption{max-width:calc(100vw - 360px)}}
+#caption .checkSpot{display:inline-flex;align-items:center;white-space:nowrap;pointer-events:auto;letter-spacing:.3px;color:#fff2cd;font-size:12px;line-height:1.4;border:1px solid #fff7;border-radius:7px;background:#142f32a8;padding:5px 9px;text-decoration:none}
+#evidence a[data-check]{display:inline-block;font-weight:550;color:#ffdc99;margin-top:5px}
+#caption .checkSpot:hover{background:#0a5753}
+.eyebrow{min-width:0}#location{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}#number,#inout{white-space:nowrap}
+@media(max-width:780px){#caption .checkSpot{font-size:11.5px;padding:4px 7px}.eyebrow{gap:7px;letter-spacing:.5px}.eyebrow em{width:14px;flex:none}}
+@media(max-width:360px){.eyebrow em{display:none}.eyebrow{gap:6px}}
+.loadActions{flex-wrap:wrap}

@@ -189,6 +189,7 @@
     $('#imageTitle').textContent=c.title
     $('#resolution').textContent=c.w+' × '+c.h+(stamp(k)?' · '+stamp(k):' · 高清')
     $('#walkHere').href='walk.html#'+k
+    if($('#checkHere'))$('#checkHere').href='check.html?view='+encodeURIComponent(k)
     document.title=c.title+' · 北中高清图册'
     $('#aboutImage').setAttribute('aria-expanded','false')
     $('#evidence').hidden=true
