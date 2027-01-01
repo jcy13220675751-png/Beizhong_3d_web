@@ -12,7 +12,7 @@
 
 ## 更新日志
 
-[逐版查看改动](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html)或[对比主楼大厅](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.1/lobby)。拖动分界线或并排看两个版本，可切换地点、查找历次更新和分享当前对照。补渲沿用对应版本的模型，跨视角参照会单独注明。遇到旧模型没有该取景位置时，可切换到同位置剖切。
+[查看 2.0 与 2.1 两版的改动](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html)或[对比主楼大厅](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.1/lobby)。拖动分界线或并排看两个版本，可搜索地点、查看结构剖切和分享当前对照。补渲沿用对应版本的模型，跨视角参照会单独注明。遇到旧模型没有该取景位置时，可切换到同位置剖切。
 
 [主楼中庭](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.1/lobby/cut) · [空教室样间](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.1/aEmpty/cut) · [二楼走廊](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.1/aBlueWalk/cut) · [玻璃封廊](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.1/aGlassRail/cut) · [广场西侧窗边](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.1/planeWindow/cut)
 

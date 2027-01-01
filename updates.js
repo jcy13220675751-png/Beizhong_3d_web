@@ -1,8 +1,17 @@
 (() => {
   'use strict'
   const $ = id => document.getElementById(id)
-  const {releases,events} = JSON.parse($('archive').textContent)
-  const list = releases.flatMap(sec => sec.items.map((item,i) => ({sec,item,i,id:sec.v+'/'+item.key})))
+  const pair=JSON.parse($('pair').textContent)
+  // The page carries one comparison. Older releases live only in the offline archive.
+  const imageAt=(v,row)=>({file:'history/v'+v.replaceAll('.','')+'/'+row[0]+'.webp',w:row[1],h:row[2],extra:row[3]===1})
+  const visuals=(old,next)=>({old:imageAt(pair.prev,old),new:imageAt(pair.v,next)})
+  const cuts=pair.cuts.map(([title,body,o,n])=>({title,body,...visuals(o,n)}))
+  const first={v:pair.v,prev:pair.prev,items:pair.items.map(([key,title,o,n,quality,part])=>{
+    const info=part?{body:part[0],check:part[1],different:part[2],cut:cuts[part[3]]}:{other:true,body:pair.other}
+    return {key,title,quality,...info,...visuals(o,n)}
+  })}
+  const list=first.items.map((item,i)=>({sec:first,item,i,id:first.v+'/'+item.key}))
+  const major=list.filter(e=>!e.item.other).length
   const choices = new Map(list.map(entry => [entry.id,entry]))
   const urlFor = entry => '#'+entry.id+(entry.section?'/cut':'')
   const sections = new Map(list.filter(e=>e.item.cut).map(e=>{
@@ -16,31 +25,26 @@
     if(cl) el.className=cl
     return el
   }
-  const version = v => releases.find(s => s.v===v)
   const normalize = s => s.toLowerCase().replace(/[\s·.。]/g,'').replace(/栋/g,'楼').replace(/层/g,'楼').replace(/二/g,'2')
   const board=$('canvas'), screen=$('focus'), slider=$('range'), finder=$('searchPlace'), directory=$('items')
   let current, prevList='', method='wipe', generation=0, drag=null, expanded=false
   let lastY=0, lastFocus, entryBefore=''
-  const first = releases[0]
-  const hashEntry = () => {
+  function hashEntry(){
     const id=location.hash.slice(1)
     if(sections.has(id))return sections.get(id)
     if(choices.has(id))return choices.get(id)
-    const sec=version(id)
-    if(sec)return choices.get(sec.v+'/'+sec.items[0].key)
-    const key=new URLSearchParams(location.search).get('view')
-    return list.find(x=>x.item.key===key) || list[0]
+    const k=id.includes('/')?id.split('/')[1]:new URLSearchParams(location.search).get('view')
+    return choices.get(first.v+'/'+k)||list[0]
   }
   const deepLink = e => location.origin+location.pathname+urlFor(e)
-  function keepIn(container,element,axis){
+  function keepIn(container,element) {
     const box=container.getBoundingClientRect(),rect=element.getBoundingClientRect()
-    if(axis==='x'){
-      if(rect.left<box.left)container.scrollLeft-=box.left-rect.left+9
-      if(rect.right>box.right)container.scrollLeft+=rect.right-box.right+9
-    }else {
-      if(rect.top<box.top)container.scrollTop-=box.top-rect.top+5
-      if(rect.bottom>box.bottom)container.scrollTop+=rect.bottom-box.bottom+5
-    }
+    if(rect.top<box.top)container.scrollTop-=box.top-rect.top+5
+    if(rect.bottom>box.bottom)container.scrollTop+=rect.bottom-box.bottom+5
+  }
+  function previousNotice(){
+    const v=location.hash.slice(1).split('/')[0]
+    $('previous').hidden=!(/^\d+(?:\.\d+)+$/.test(v)&&v!==first.v)
   }
   function jump(e,{goTo=false,push=true}={}){
     if(!e)return
@@ -48,20 +52,11 @@
       history.pushState(null,'',urlFor(e))
     }
     const {sec,item,i}=e
-    const change=sec!==current?.sec
+    const change=!current
     current=e
-    document.title=item.title+' · '+sec.v+' 更新日志 · 回到北中'
+    previousNotice()
+    document.title=item.title+' · '+sec.prev+' → '+sec.v+' · 更新日志 · 回到北中'
     if(change){
-      $('editionTitle').replaceChildren(make('em',sec.v),document.createTextNode(sec.title))
-      $('releaseBody').textContent=sec.body
-      $('total').replaceChildren(make('b',sec.n+' 个常规机位'),document.createTextNode(sec.prev?'前版 '+sec.prev+'　→　本版 '+sec.v:'最早可比存档'))
-      $('edition').value=sec.v
-      for(const a of $('versions').children){
-        if(a.dataset.v===sec.v){
-          a.setAttribute('aria-current','page')
-          keepIn($('versions'),a,'x')
-        }else a.removeAttribute('aria-current')
-      }
       const options=$('selectPlace')
       options.replaceChildren()
       let extra
@@ -88,18 +83,18 @@
     }
     $('description').textContent=split?item.cut.body:item.body
     $('detail').textContent=split?'两版模型按同一范围、同一角度剖切。统一的底座和灯光只用于展示，剖切边界不代表房间的实际边界。':[
-      !item.old?'起点存档，仅有本版画面。':item.different?'旧版没有这个取景位置，修改前以「'+item.different+'」作相关参照，机位不同。':
+      item.different?'旧版没有这个取景位置，修改前以「'+item.different+'」作相关参照，机位不同。':
       (item.old.extra||item.new.extra)?(item.old.extra&&item.new.extra?'前后两张均为对应模型的同机位补渲。':'修改前为旧模型的同机位补渲。'):'两图取自同一机位的分版存档。',
       item.quality?'修改前为'+item.quality+'，周边或精度可能与当时的漫游不同。':'',
-      sec!==first?'下方入口均通往现版校园。':''
+
     ].filter(Boolean).join(' ')
     $('number').textContent=(i+1)+' / '+sec.items.length
     const k=encodeURIComponent(item.key)
     $('walkLink').href='walk.html#'+k
-    $('albumLink').hidden=item.key.startsWith('lane')
+    $('albumLink').hidden=false
     $('albumLink').href=$('albumLink').hidden?'gallery.html':'gallery.html#'+k
     $('checkLink').href='check.html'+(item.check?'#'+item.check:'?view='+k)
-    $('afterLabel').textContent=(item.old?'修改后 ':'起点 ')+sec.v+(split?' · 剖切':item.new.extra?' · 补渲':'')
+    $('afterLabel').textContent='修改后 '+sec.v+(split?' · 剖切':item.new.extra?' · 补渲':'')
     $('beforeLabel').textContent=item.old?'修改前 '+sec.prev+(split?' · 剖切':item.different?' · 参照':item.old.extra?' · 补渲':''):''
     syncMode()
     setSlider(e.item.key==='lobby'?39:50)
@@ -125,6 +120,7 @@
       img.id=id
       img.draggable=false
       img.width=im.w;img.height=im.h
+      img.fetchPriority='high'
       img.src=im.file
       await img.decode()
       if(!img.naturalWidth)throw new Error('empty frame')
@@ -172,12 +168,12 @@
   $('presets').onclick=e=>{if(e.target.matches('button'))setSlider(Number(e.target.dataset.value))}
   function syncMode(){
     const {item}=current
-    const can=!!item.old&&!item.different
-    const pair=!!item.old&&(!can||method==='parallel')
+    const can=!item.different
+    const pair=!can||method==='parallel'
     $('modes').hidden=!can
     $('presets').hidden=pair||!can
     $('hint').hidden=!$('presets').hidden
-    $('hint').textContent=item.old?(item.different?'不同视角 · 并排参照':'同一机位 · 并排对照'):'起点存档'
+    $('hint').textContent=item.different?'不同视角 · 并排参照':'同一机位 · 并排对照'
     board.classList.toggle('showBoth',pair)
     board.classList.toggle('single',!item.old)
     for(const id of ['wipe','parallel'])$(id).setAttribute('aria-pressed',method===id)
@@ -225,11 +221,6 @@
     if(e.target.matches('select,input')||e.shiftKey||e.metaKey||e.ctrlKey||e.altKey)return
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
   })
-  const opt=sec=>choices.get(sec.v+'/'+sec.items[0].key)
-  function release(sec){
-    finder.value=''
-    jump(opt(sec))
-  }
   function anchor(a,f){
     a.addEventListener('click',e=>{
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
@@ -237,16 +228,14 @@
       f()
     })
   }
-  for(const sec of releases){
-    const a=make('a',sec.v)
-    a.href=urlFor(opt(sec));a.dataset.v=sec.v
-    a.title=sec.title
-    a.setAttribute('aria-label',sec.v+' 版，'+sec.title)
-    anchor(a,()=>release(sec))
-    $('versions').append(a)
-    $('edition').add(new Option(sec.v,sec.v))
-  }
-  $('edition').onchange=e=>release(version(e.target.value))
+  // Load a single small contact sheet when the actual directory becomes visible.
+  const showSheet=()=>directory.style.setProperty('--sheet','url("'+pair.sheet+'")')
+  if('IntersectionObserver' in window) {
+    const visible=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting)) {showSheet();visible.disconnect()}
+    })
+    visible.observe(directory)
+  } else {showSheet()}
   $('selectPlace').onchange=e=>{finder.value='';jump(choices.get(e.target.value))}
   function refill(follow=false){
     const term=normalize(finder.value.trim())
@@ -256,25 +245,21 @@
       const extra=make('details')
       extra.append(make('summary','同批重渲的其他机位 · '+matches.filter(x=>x.item.other).length))
       const frag=document.createDocumentFragment()
-      let group,done=false
+      let done=false
       for(const entry of matches){
         const {sec,item,i,id}=entry
         const a=make('a')
         a.href=urlFor(entry)
         a.dataset.id=id
-        if(term&&group!==sec.v){
-          group=sec.v
-          frag.append(make('div',sec.v+'　'+sec.title,'listtag'))
-        }
         const main=!item.other
         if(main){
-          const im=new Image()
-          im.className='mini';im.alt='';im.loading='lazy';im.decoding='async'
-          im.src=sec===first?'img/thumb/'+item.key+'.webp':item.new.file
+          const im=make('span','','mini')
+          im.setAttribute('aria-hidden','true')
+          im.style.backgroundPosition='0 '+(100*i/Math.max(1,major-1))+'%'
           a.append(im)
         }else a.append(make('span',String(i+1).padStart(2,'0'),'idx'))
         const name=make('span',item.title)
-        name.append(make('small',item.other?'联动重渲':item.cut?'含同位置剖切':!item.old?'起点存档':sec.prev+'　→　'+sec.v))
+        name.append(make('small',item.other?'联动重渲':item.cut?'含同位置剖切':item.old.extra?'同机位补渲':'同机位对比'))
         a.append(name)
         anchor(a,()=>jump(entry,{goTo:true}))
         if(main||term)frag.append(a)
@@ -294,20 +279,16 @@
         link.setAttribute('aria-current','true')
         if(follow){
           if(link.parentNode.tagName==='DETAILS')link.parentNode.open=true
-          keepIn(directory,link,'y')
+          keepIn(directory,link)
         }
       }else link.removeAttribute('aria-current')
     }
   }
   finder.addEventListener('input',()=>refill())
   $('reset').onclick=()=>{finder.value='';refill(true);finder.focus()}
-  for(const [date,title,what]of events){
-    const el=make('li')
-    el.append(make('span',date),make('strong',title),make('p',what))
-    $('eventList').append(el)
-  }
   function fromURL(){
-    if(['#events','#directory','#focus'].includes(location.hash))return
+    if(['#directory','#focus'].includes(location.hash))return
+    previousNotice()
     const e=hashEntry()
     if(current!==e){finder.value='';jump(e,{push:false})}
   }
