@@ -12,15 +12,19 @@
 
 ## 更新日志
 
-[查看 2.0 与 2.1 两版的改动](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html)或[对比主楼大厅](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.1/lobby)。拖动分界线或并排看两个版本，可搜索地点、查看结构剖切和分享当前对照。补渲沿用对应版本的模型，跨视角参照会单独注明。遇到旧模型没有该取景位置时，可切换到同位置剖切。
+[查看 2.1 与 2.2 两版的改动](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html)。网页只保留最近两版的对照。按地点查看变化，可拖动分界线、并排看图或分享当前对照。共有 313 组同机位对照，修改前均用 2.1 模型补渲。手机打开重点视角时先显示轻量图片，点“看局部”可同时放大前后两张图并分享该细节。六组结构细节还可以切换为同范围的剖切模型。
 
-[主楼中庭](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.1/lobby/cut) · [空教室样间](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.1/aEmpty/cut) · [二楼走廊](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.1/aBlueWalk/cut) · [玻璃封廊](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.1/aGlassRail/cut) · [广场西侧窗边](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.1/planeWindow/cut)
+[桥心双环](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.2/blueDisc/cut) · [音箱与花池](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.2/bedGap/cut) · [下沉池弧阶](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.2/lipRing/cut) · [旗座](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.2/flagBase/cut) · [楼端外廊](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.2/openRods/cut) · [阳台样段](https://jcy13220675751-png.github.io/Beizhong_3d_web/updates.html#2.2/linenDetail/cut)
 
-## 2.1 版新增视角
+## 2.2 版新增视角
 
-从[主楼二楼回廊](https://jcy13220675751-png.github.io/Beizhong_3d_web/walk.html#lobbyOver)俯看一楼大厅，或查看 [A 楼上层空教室](https://jcy13220675751-png.github.io/Beizhong_3d_web/gallery.html#aEmpty)、[二楼走廊](https://jcy13220675751-png.github.io/Beizhong_3d_web/walk.html#aBlueWalk)、[内院车棚](https://jcy13220675751-png.github.io/Beizhong_3d_web/gallery.html#aSummer)和[紫林美术馆](https://jcy13220675751-png.github.io/Beizhong_3d_web/walk.html#zilinDoor)。可在[本版新增](https://jcy13220675751-png.github.io/Beizhong_3d_web/gallery.html?edition=21)连续浏览 21 幅新作。全校共 659 个图册视角，另有 8 个楼间通道机位。
+从[花路](https://jcy13220675751-png.github.io/Beizhong_3d_web/walk.html#flowerArch)出发，沿着[场边黄砖](https://jcy13220675751-png.github.io/Beizhong_3d_web/gallery.html#goldBand)看雨后的跑道，或到[中轴桥](https://jcy13220675751-png.github.io/Beizhong_3d_web/walk.html#spanLamp)看夜灯。可在[本版新增](https://jcy13220675751-png.github.io/Beizhong_3d_web/gallery.html?edition=22)连续浏览 35 幅新作。图册共 694 幅，漫游另有 8 个楼间通道机位。
 
-空教室的具体房间尚未确认，模型在三楼示范。打开[待核清单](https://jcy13220675751-png.github.io/Beizhong_3d_web/check.html#A10)可查看影像可见范围、口述定位和仍需核对的细节。
+在[栏边看青牌和圆环](https://jcy13220675751-png.github.io/Beizhong_3d_web/walk.html#ringBank)，打开显示选项，切换“早春柳枝”就能对照垂枝和盛叶两种景象。枝叶疏密仅示意季节差别，牌子所在的河岸仍[待核实](https://jcy13220675751-png.github.io/Beizhong_3d_web/check.html#R09)。
+
+[花路](https://jcy13220675751-png.github.io/Beizhong_3d_web/check.html#G06)、[楼端外廊](https://jcy13220675751-png.github.io/Beizhong_3d_web/check.html#Y05)与[公寓阳台](https://jcy13220675751-png.github.io/Beizhong_3d_web/check.html#N09)仅按影像试配，具体地点尚待核实。请结合[待核清单](https://jcy13220675751-png.github.io/Beizhong_3d_web/check.html)查看哪些已有影像、哪些仍需确认。
+
+如果之前把清单存到了浏览器中，可在“离线与导出”里点“更新离线版”，再断网打开核查页。之前另存的 HTML 文件请重新下载。个人标记与笔记只保存在使用的设备上，换浏览器或文件前请先导出记录。
 
 ## 关于画面
 

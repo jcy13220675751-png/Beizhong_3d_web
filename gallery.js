@@ -8,12 +8,16 @@
   const sortOrder=[...new Set([...featured,...keys])]
   const number=c=>String(c.num).padStart(3,'0')
   const stamp=k=>quality[k]==='上版'?'早期版':quality[k]==='试渲'?'试渲':''
-  const nameOf=k=>'img/hd/'+k+'.webp'
-  const thumbnail=k=>'img/thumb/'+k+'.webp'
+  const nameOf=k=>'img/hd/'+k+'.webp?v=220'
+  const thumbnail=k=>'img/thumb/'+k+'.webp?v=220'
   const header=document.title
   const edition21=keys.filter(k=>views[k].num>=639 && views[k].num<=659)
-  const isEdition=new URLSearchParams(location.search).get('edition')==='21'
-  let active='',filter=isEdition?'edition21':'all',matches=[],displayed=0,lastFocus,loadId=0
+  const edition22=keys.filter(k=>views[k].num>=660 && views[k].num<=694)
+  const selectedEdition=new URLSearchParams(location.search).get('edition')
+  const initial=['21','22'].includes(selectedEdition)?'edition'+selectedEdition:'all'
+  const previousFilter=document.querySelector('[data-filter=edition21]')
+  previousFilter.hidden=initial!=='edition21'
+  let active='',filter=initial,matches=[],displayed=0,lastFocus,loadId=0
   let scale=1,x=0,y=0,lastTap=0,start=null,baseZoom=null
   const points=new Map()
   const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
@@ -60,7 +64,7 @@
       words[1]=words[0]+words[1]
       words.shift()
     }
-    matches=(filter==='edition21'?edition21:sortOrder).filter(k=>{
+    matches=(filter==='edition22'?edition22:filter==='edition21'?edition21:sortOrder).filter(k=>{
       const c=views[k]
       if(menu.value&&groupOf[c.category]!==menu.value)return false
       if(filter==='picks'&&!featured.includes(k)||filter==='in'&&!c.zone||filter==='out'&&c.zone||filter==='hd'&&c.w<1920)return false
@@ -79,8 +83,9 @@
   function setFilter(value){
     filter=value
     const here=new URL(location.href)
-    if(value==='edition21')here.searchParams.set('edition','21')
-    else if(here.searchParams.get('edition')==='21')here.searchParams.delete('edition')
+    if(value==='edition21'||value==='edition22')here.searchParams.set('edition',value.slice(7))
+    else here.searchParams.delete('edition')
+    previousFilter.hidden=value!=='edition21'
     history.replaceState(history.state,'',here.href)
     refresh()
   }

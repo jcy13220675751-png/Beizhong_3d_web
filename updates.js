@@ -3,17 +3,19 @@
   const $ = id => document.getElementById(id)
   const pair=JSON.parse($('pair').textContent)
   // The page carries one comparison. Older releases live only in the offline archive.
-  const imageAt=(v,row)=>({file:'history/v'+v.replaceAll('.','')+'/'+row[0]+'.webp',w:row[1],h:row[2],extra:row[3]===1})
+  const imageAt=(v,row)=>({file:'history/v'+v.replaceAll('.','')+'/'+row[0]+'.webp',w:row[1],h:row[2],extra:row[3]===1,thumb:row[4]})
   const visuals=(old,next)=>({old:imageAt(pair.prev,old),new:imageAt(pair.v,next)})
   const cuts=pair.cuts.map(([title,body,o,n])=>({title,body,...visuals(o,n)}))
-  const first={v:pair.v,prev:pair.prev,items:pair.items.map(([key,title,o,n,quality,part])=>{
-    const info=part?{body:part[0],check:part[1],different:part[2],cut:cuts[part[3]]}:{other:true,body:pair.other}
+  const first={v:pair.v,prev:pair.prev,items:pair.items.map(([key,title,o,n,quality,part,category])=>{
+    const info=part?{body:part[0],check:part[1],different:part[2],cut:cuts[part[3]]}:{other:true,body:pair.other[category][0],related:pair.other[category][1]}
     return {key,title,quality,...info,...visuals(o,n)}
   })}
   const list=first.items.map((item,i)=>({sec:first,item,i,id:first.v+'/'+item.key}))
   const major=list.filter(e=>!e.item.other).length
   const choices = new Map(list.map(entry => [entry.id,entry]))
-  const urlFor = entry => '#'+entry.id+(entry.section?'/cut':'')
+  const imagePair=entry=>entry.id+(entry.section?'/cut':'')
+  const urlFor = entry => '#'+imagePair(entry)+(entry.closeup?'/detail':'')
+  const spots=new Map(list.filter(e=>pair.spots?.[e.item.key]).map(e=>[e.id+'/detail',{...e,closeup:true}]))
   const sections = new Map(list.filter(e=>e.item.cut).map(e=>{
     const {new:next,old}=e.item.cut
     const item={...e.item,old,new:next,quality:'',different:''}
@@ -32,6 +34,7 @@
   function hashEntry(){
     const id=location.hash.slice(1)
     if(sections.has(id))return sections.get(id)
+    if(spots.has(id))return spots.get(id)
     if(choices.has(id))return choices.get(id)
     const k=id.includes('/')?id.split('/')[1]:new URLSearchParams(location.search).get('view')
     return choices.get(first.v+'/'+k)||list[0]
@@ -81,8 +84,27 @@
       if((id==='cut')===split)$(id).setAttribute('aria-current','true')
       else $(id).removeAttribute('aria-current')
     }
+    const spot=pair.spots?.[item.key]
+    const zoom=!!e.closeup
+    $('spotZoom').hidden=split||!spot
+    $('spotZoom').setAttribute('aria-pressed',String(zoom))
+    $('spotZoom').textContent=zoom?'看全图':'看局部'
+    $('spotZoom').title=zoom?'还原完整取景':spot?'放大查看'+spot[3]:''
+    board.classList.toggle('closeup',zoom)
+    if(zoom){
+      const [left,top,scale,subject]=spot
+      const shift=v=>-100*Math.min(scale-1,Math.max(0,v/100*scale-.5))+'%'
+      board.style.setProperty('--crop','translate('+shift(left)+','+shift(top)+') scale('+scale+')')
+    }else board.style.removeProperty('--crop')
+    const nearby=choices.get(first.v+'/'+item.related)
+    $('related').hidden=!nearby
+    if(nearby){
+      $('related').href=urlFor(nearby)
+      $('related').textContent='换个角度看 · '+nearby.item.title+' ↗'
+    }
     $('description').textContent=split?item.cut.body:item.body
     $('detail').textContent=split?'两版模型按同一范围、同一角度剖切。统一的底座和灯光只用于展示，剖切边界不代表房间的实际边界。':[
+      zoom?'局部放大 '+spot[2]+' 倍 · '+spot[3]+'。':'',
       item.different?'旧版没有这个取景位置，修改前以「'+item.different+'」作相关参照，机位不同。':
       (item.old.extra||item.new.extra)?(item.old.extra&&item.new.extra?'前后两张均为对应模型的同机位补渲。':'修改前为旧模型的同机位补渲。'):'两图取自同一机位的分版存档。',
       item.quality?'修改前为'+item.quality+'，周边或精度可能与当时的漫游不同。':'',
@@ -97,21 +119,42 @@
     $('afterLabel').textContent='修改后 '+sec.v+(split?' · 剖切':item.new.extra?' · 补渲':'')
     $('beforeLabel').textContent=item.old?'修改前 '+sec.prev+(split?' · 剖切':item.different?' · 参照':item.old.extra?' · 补渲':''):''
     syncMode()
-    setSlider(e.item.key==='lobby'?39:50)
-    if(entryBefore!==urlFor(e)){load();entryBefore=urlFor(e)}
+    let start=split?50:item.key==='blueDisc'?54:50
+    let focalY=split||!spot?50:spot[1]
+    if(zoom){
+      const [x,y,z]=spot
+      const projected=x*z-Math.min(100*(z-1),Math.max(0,x*z-50))
+      focalY=y*z-Math.min(100*(z-1),Math.max(0,y*z-50))
+      const added={laneLamp:33,leafLine:17,ringBank:35,boxPole:33,fieldGlow:37,planeDusk:30,darkGuide:29}
+      start=added[item.key]??Math.max(20,Math.min(80,projected))
+    }
+    // Keep the round grip away from the subject even when the focus crop hits an edge.
+    board.style.setProperty('--grip',focalY>58?'31%':'85%')
+    setSlider(start)
+    if(entryBefore!==imagePair(e)){load();entryBefore=imagePair(e)}
+    else if(zoom)refine()
     refill(true)
     if(goTo&&!expanded){
       const rect=screen.getBoundingClientRect()
       if(rect.top<0||rect.top>window.innerHeight*.42)screen.scrollIntoView({block:'start',behavior:'instant'})
     }
   }
-  function load(){
+  const narrow=matchMedia('(max-width: 720px)')
+  const canPreview=()=>location.protocol!=='file:'&&!expanded&&!current?.closeup&&narrow.matches
+  function refine(){
+    if(!current||canPreview()||board.dataset.detail!=='small')return
+    load(true)
+  }
+  function load(upgrade=false){
     const {sec,item}=current
     const seq=++generation
     const both=[['after',item.new,sec.v],['before',item.old,sec.prev]].filter(([,a])=>a)
+    const small=canPreview()&&both.every(([,im])=>!!im.thumb)
+    board.dataset.detail=small?'small':'full'
+    const keep=upgrade===true&&board.dataset.active===imagePair(current)
     board.style.setProperty('--ratio',item.new.w/item.new.h)
     board.setAttribute('aria-busy','true')
-    $('loading').hidden=false
+    $('loading').hidden=keep
     $('failed').hidden=true
     // Attach both sides together. A delayed image from the previous selection must not leak into the comparison.
     const wait=both.map(async([id,im,v])=>{
@@ -121,14 +164,21 @@
       img.draggable=false
       img.width=im.w;img.height=im.h
       img.fetchPriority='high'
-      img.src=im.file
-      await img.decode()
+      const preview=im.thumb&&im.file.slice(0,-16)+'-sm-'+im.thumb+'.webp'
+      img.src=small?preview:im.file
+      try {await img.decode()}
+      catch(error) {
+        if(!small||seq!==generation)throw error
+        img.src=im.file
+        await img.decode()
+      }
       if(!img.naturalWidth)throw new Error('empty frame')
       return img
     })
     Promise.all(wait).then(images=>{
       if(seq!==generation)return
       for(const im of images)$(im.id).replaceWith(im)
+      board.dataset.active=imagePair(current)
       if(!item.old)$('before').removeAttribute('src')
       board.setAttribute('aria-busy','false')
       $('loading').hidden=true
@@ -136,7 +186,8 @@
       if(seq!==generation)return
       board.setAttribute('aria-busy','false')
       $('loading').hidden=true
-      $('failed').hidden=false
+      if(keep)board.dataset.detail='small'
+      else $('failed').hidden=false
     })
   }
   function setSlider(n){
@@ -185,6 +236,7 @@
   function toggleZoom(on){
     if(on===expanded)return
     expanded=on
+    if(on)refine()
     const btn=$('expand')
     if(on){lastY=scrollY;lastFocus=document.activeElement}
     document.documentElement.classList.toggle('magnified',on)
@@ -203,7 +255,13 @@
     }
     setSlider(slider.value)
   }
+  narrow.addEventListener('change',refine)
   $('expand').onclick=()=>toggleZoom(!expanded)
+  $('spotZoom').onclick=()=>jump(current.closeup?choices.get(current.id):spots.get(current.id+'/detail'))
+  anchor($('related'),()=>{
+    finder.value=''
+    jump(choices.get(first.v+'/'+current.item.related),{goTo:true})
+  })
   anchor($('plain'),()=>jump(choices.get(current.id)))
   anchor($('cut'),()=>jump(sections.get(current.id+'/cut')))
   $('retry').onclick=load
@@ -241,7 +299,7 @@
     const term=normalize(finder.value.trim())
     const code=term?'*'+term:current.sec.v
     if(prevList!==code){
-      const matches=list.filter(({sec,item})=>term?normalize([sec.v,item.title,item.key,item.check,item.other?'':item.body].join(' ')).includes(term):sec.v===current.sec.v)
+      const matches=list.filter(({sec,item})=>term?normalize([sec.v,item.title,item.key,item.check,pair.spots?.[item.key]?.[3]||'',item.other?'':item.body].join(' ')).includes(term):sec.v===current.sec.v)
       const extra=make('details')
       extra.append(make('summary','同批重渲的其他机位 · '+matches.filter(x=>x.item.other).length))
       const frag=document.createDocumentFragment()
@@ -259,7 +317,7 @@
           a.append(im)
         }else a.append(make('span',String(i+1).padStart(2,'0'),'idx'))
         const name=make('span',item.title)
-        name.append(make('small',item.other?'联动重渲':item.cut?'含同位置剖切':item.old.extra?'同机位补渲':'同机位对比'))
+        name.append(make('small',item.other?'联动重渲':item.body.startsWith('本次新增取景')?'新增取景 · 主体沿用':item.cut?'含同位置剖切':item.old.extra?'同机位补渲':'同机位对比'))
         a.append(name)
         anchor(a,()=>jump(entry,{goTo:true}))
         if(main||term)frag.append(a)

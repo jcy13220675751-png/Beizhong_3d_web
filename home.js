@@ -13,12 +13,12 @@
     img.id='heroImage'
     img.alt=name
     img.sizes='100vw'
-    img.srcset='covers/'+key+'-1080.webp 1080w, covers/'+key+'-1920.webp 1920w'
-    img.src='covers/'+key+'-1920.webp'
+    img.srcset='covers/'+key+'-1080.webp?v=220 1080w, covers/'+key+'-1920.webp?v=220 1920w'
+    img.src='covers/'+key+'-1920.webp?v=220'
     try { await img.decode() }
     catch {
       img.removeAttribute('srcset')
-      img.src='img/thumb/'+key+'.webp'
+      img.src='img/thumb/'+key+'.webp?v=220'
       try { await img.decode() } catch { return }
     }
     if(token!==request)return

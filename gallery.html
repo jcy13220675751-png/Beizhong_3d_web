@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>高清图册 · 山东省北镇中学三维校园</title>
-<meta name="description" content="翻看北镇中学的 659 幅校园渲染图。按地点查找，放大看细节，也可以从任意一张图进入三维漫游。">
+<meta name="description" content="翻看北镇中学的 694 幅校园渲染图。按地点查找，放大看细节，也可以从任意一张图进入三维漫游。">
 <meta name="theme-color" content="#f8f8f3">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="campus.css?v=210">
+<link rel="stylesheet" href="campus.css?v=220">
 <link rel="stylesheet" href="gallery.css?v=field1">
 </head>
 <body>
@@ -31,7 +31,7 @@
 <label class="find"><svg><use href="#search"/></svg><input type="search" id="query" aria-label="搜索地点或编号" placeholder="搜索地点或编号" autocomplete="off"></label></div>
 <div class="filterRow">
   <div id="tabs" role="group" aria-label="筛选图像">
-    <button data-filter="all" aria-pressed="true">全部</button><button data-filter="edition21" aria-pressed="false" title="2.1 版新增的 21 个视角">新增</button><button data-filter="picks" aria-pressed="false">精选</button><button data-filter="out" aria-pressed="false">室外</button><button data-filter="in" aria-pressed="false">室内</button><button data-filter="hd" aria-pressed="false">高清</button>
+    <button data-filter="all" aria-pressed="true">全部</button><button data-filter="edition22" aria-pressed="false" title="2.2 版新增的 35 个视角">新增</button><button data-filter="edition21" hidden aria-pressed="false" title="2.1 版新增的 21 个视角">2.1 版</button><button data-filter="picks" aria-pressed="false">精选</button><button data-filter="out" aria-pressed="false">室外</button><button data-filter="in" aria-pressed="false">室内</button><button data-filter="hd" aria-pressed="false">高清</button>
   </div>
   <label class="area"><select id="area" aria-label="选择区域"><option value="">全部区域</option></select><svg><use href="#chev"/></svg></label>
 </div>
@@ -39,7 +39,7 @@
 <section id="grid" aria-label="校园渲染图"></section>
 <div class="empty" hidden><p>没有找到符合条件的画面。</p><button id="clear">清除筛选</button></div>
 <div class="more"><button id="more" hidden>查看更多</button></div>
-<noscript>请启用 JavaScript 浏览图册。也可以直接打开<a href="img/hd/cityAir.webp">校园全景</a>。</noscript>
+<noscript>请启用 JavaScript 浏览图册。也可以直接打开<a href="img/hd/cityAir.webp?v=220">校园全景</a>。</noscript>
 <a href="#" id="top" hidden aria-label="回到顶部"><svg><use href="#arrow"/></svg></a>
 </main>
 <footer class="wrap foot"><span>校园三维复原　·　部分画面为早期版本或试渲</span><a href="./">返回首页</a></footer>
@@ -68,7 +68,7 @@
   </div>
 </div>
 <script src="share.js"></script>
-<script src="places.js?v=210"></script>
-<script src="gallery.js?v=210"></script>
-<script src="comparison.js?v=211"></script>
+<script src="places.js?v=220"></script>
+<script src="gallery.js?v=220"></script>
+<script src="comparison.js?v=220"></script>
 </body></html>
